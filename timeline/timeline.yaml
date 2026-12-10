@@ -1,0 +1,51 @@
+# Contributions timeline — the single source for /timeline.
+#
+# Each entry has two fields:
+#   date:   "YYYY-MM-DD" or "YYYY-MM" (quote it). Shown as DD/MM/YYYY.
+#           Use the merge/publish date; for work that wasn't merged, the date
+#           it was opened. Entries run oldest to newest, left to right.
+#   title:  one or two plain-language sentences for a public reader. Put the
+#           links inside the sentence, on the words they belong to:
+#           "Added [EuiLoadingDots](https://…) to EUI".
+#           Private or internal work: write the title, skip the link.
+#
+# The #number on each entry is its position in time (oldest = 01); it is
+# generated, so just add new entries anywhere in the file.
+
+- date: "2026-12-09"
+  title: >-
+    Built [EuiLoadingDots](https://github.com/elastic/eui/pull/10423), a
+    loading indicator for agent activity that morphs between an animated dot
+    grid and the Elastic logo. Part of the
+    [Visual Refresh](https://github.com/elastic/eui/issues/10355) epic, tracked
+    in [its own issue](https://github.com/elastic/eui/issues/10359).
+
+- date: "2026-10-20"
+  title: >-
+    Explored a [motion refresh](https://github.com/elastic/kibana/pull/299083)
+    for Kibana as an experimental pull request.
+
+- date: "2026-04-16"
+  title: >-
+    Opened a [design draft](https://github.com/elastic/kibana/pull/263733) in
+    Kibana to try a design direction in code.
+
+- date: "2026-03-03"
+  title: >-
+    Co-wrote
+    [Log Processing UX Design in Elastic Streams](https://www.elastic.co/observability-labs/blog/designing-log-processing-ux-for-streams),
+    on how design shaped the Processing experience, from create, preview and
+    confirm to guardrails for AI suggestions.
+
+- date: "2022-03-01"
+  title: >-
+    Joined Elastic as Senior Product Designer.
+
+- date: "2025-10-28"
+  title: >-
+    Launched [Streams](https://www.elastic.co/elasticsearch/streams) in
+    Elasticsearch.
+
+- date: "2023-02-16"
+  title: >-
+    [Mirotone](https://www.mirotone.xyz) hit 1,000,000 downloads on npm.

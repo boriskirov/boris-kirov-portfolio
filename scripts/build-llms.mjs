@@ -90,6 +90,7 @@ ${renderList(codes, "/codes")}
 
 ## Optional
 
+- [Timeline](${BASE}/timeline): running log of contributions, big and small.
 - [Photography](${BASE}/photography): mixed media, videography, prints.
 - [Dashboard](${BASE}/dashboard): live GitHub activity, highlights, npm packages.
 `;

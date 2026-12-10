@@ -33,5 +33,6 @@
 
 ## Optional
 
+- [Timeline](https://www.boriskirov.me/timeline): running log of contributions, big and small.
 - [Photography](https://www.boriskirov.me/photography): mixed media, videography, prints.
 - [Dashboard](https://www.boriskirov.me/dashboard): live GitHub activity, highlights, npm packages.

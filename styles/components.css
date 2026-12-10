@@ -666,6 +666,212 @@ a.recent-repo-card:active {
   opacity: 0.5;
 }
 
+/* --- Lifeline (contributions timeline, /timeline) --------------------
+ * One dashed rail with a dot per event; each event reads number, date, then
+ * a title that carries its own links. Two layouts, switched at 1024px, the
+ * same point where the nav swaps its side rail for the mobile top bar:
+ *   - up to 1024px: a vertical list down a left rail; the page scrolls.
+ *   - above 1024px: a horizontal timeline exactly one viewport tall that
+ *     scrolls sideways only, with events fading near the edges.
+ * `--layout` tells Lifeline.js which one is active. Base styles below are
+ * the vertical layout; the desktop block overrides them. Both fade events near
+ * the ends of the scrolling axis (opacity is set per event in Lifeline.js). */
+
+.lifeline {
+  --layout: vertical;
+}
+.lifeline-page {
+  width: 100%;
+  /* Room below the last event so it can scroll clear of the bottom fade. */
+  padding: var(--space-xlarge) 0 25dvh;
+}
+.lifeline-track {
+  --inset: var(--space-xxlarge); /* rail to text, vertical layout */
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The rail is drawn once for the whole track so it never breaks between events.
+ * Vertical: a line through the dots at the left, 5px in from the edge. */
+.lifeline-track::before {
+  content: "";
+  position: absolute;
+  top: 11px; /* the first dot's center */
+  bottom: 0;
+  left: 4.5px;
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--overlay-border-color) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+.lifeline-event {
+  margin: 0; /* reset the global li margin */
+  padding: 0 0 6rem var(--inset); /* the air between events, like the columns */
+  color: var(--text-color-subtle);
+  transition: color 0.3s ease;
+}
+.lifeline-event:last-child {
+  padding-bottom: 0;
+}
+.lifeline-event:hover {
+  color: var(--color-text);
+}
+.lifeline-marker {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-medium);
+}
+/* The event's dot on the rail: border only, filled with the page background so
+ * the dashed line appears to pass behind it. */
+.lifeline-marker::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * var(--inset));
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--text-color-faint);
+  border-radius: var(--border-radius-circle);
+  background: var(--color-bg);
+  transform: translateY(-50%);
+  transition: border-color 0.3s ease;
+}
+.lifeline-event:hover .lifeline-marker::after {
+  border-color: var(--color-text);
+}
+.lifeline-number {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-color-faint);
+}
+.lifeline-date {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+.lifeline-title {
+  max-width: 36rem;
+  margin: 0;
+  padding-top: var(--space-large);
+  font-size: var(--font-size-md);
+  line-height: 1.55;
+}
+.lifeline-title a {
+  margin-left: 0; /* reset the global `li a` offset so links sit inline in the sentence */
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--text-color-faint);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.3s ease;
+}
+.lifeline-event:hover .lifeline-title a {
+  text-decoration-color: currentColor;
+}
+
+/* Mobile: the page gets the roomier xxlarge padding (timeline only). */
+@media (max-width: 1024px) {
+  .s-main:has(.lifeline-page) {
+    padding: var(--space-xxlarge);
+  }
+  .lifeline-page {
+    padding-top: 0;
+  }
+}
+
+/* Desktop: horizontal, one viewport tall, full width, sideways scroll only. */
+@media (min-width: 1025px) {
+  /* Lock the app shell to the viewport on this page and drop its padding;
+   * the track gets its own inset instead. */
+  .s-shell:has(.lifeline-page) {
+    height: 100dvh;
+  }
+  .s-main:has(.lifeline-page) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .s-main:has(.lifeline-page) > .mainWrapper {
+    flex: 1;
+    min-height: 0;
+  }
+  .lifeline-page {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: var(--space-xlarge) 0;
+  }
+
+  .lifeline {
+    --layout: horizontal;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+  }
+  /* As wide as its events (at least the visible width), as tall as the scroll
+   * box. The rail sits 40% down, on the boundary of the event rows below. */
+  .lifeline-track {
+    display: flex;
+    flex: none;
+    min-width: 100%;
+    padding: 0 var(--space-xxxlarge);
+  }
+  .lifeline-track::before {
+    top: 40%;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 1px;
+    margin-top: -1px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--overlay-border-color) 0 4px,
+      transparent 4px 8px
+    );
+  }
+
+  .lifeline-event {
+    display: grid;
+    flex: none;
+    width: 23rem;
+    padding: 0;
+    grid-template-rows: minmax(0, 2fr) minmax(0, 3fr); /* 40% / 60% */
+  }
+  .lifeline-event:last-child {
+    padding-bottom: 0;
+  }
+  .lifeline-marker {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    padding-bottom: var(--space-large);
+  }
+  .lifeline-marker::after {
+    top: auto;
+    bottom: -4.5px; /* centers it on the 1px rail at the marker's bottom edge */
+    left: 0;
+    transform: none;
+  }
+  .lifeline-title {
+    align-self: start;
+    max-width: 16rem;
+    padding-top: var(--space-xlarge);
+  }
+}
+
 /* --- Color palette page ---------------------------------------------- */
 .color-wrapper {
   background: var(--green-1);

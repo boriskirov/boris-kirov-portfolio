@@ -15,7 +15,7 @@
   --font-family-code: var(--font-family-monospace);
 
   /* Base colors */
-  --color-bg: rgb(19, 19, 19);
+  --color-bg: rgb(6, 6, 6);
   --color-text: rgb(226, 226, 226);
   --color-bg-contrast: rgb(235, 235, 235);
   --color-text-contrast: rgb(1, 1, 9);
@@ -84,6 +84,7 @@
   --font-size-sm: 12px;
   --font-size-md: 14px;
   --font-size-lg: 16px;
+  --font-size-xl: 20px;
   --font-size-2xl: 24px;
 
   /* Font weights */
