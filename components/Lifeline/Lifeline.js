@@ -22,6 +22,8 @@ function Title({ text }) {
   return <>{nodes}</>;
 }
 
+const INTRO_MS = 2200; // length of the opening sweep
+
 /**
  * One dashed rail, one dot per event. Each event reads: number, date, then a
  * title that carries its own links. Vertical on mobile, horizontal on desktop;
@@ -48,6 +50,43 @@ export default function Lifeline({ entries }) {
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+
+  // Intro (horizontal only): on load the rail sweeps from the oldest entry to
+  // the newest and eases out at the end, so the page always settles on the
+  // latest update. Any wheel / touch / key / click hands control to the user.
+  // With reduced motion it jumps straight to the end.
+  useEffect(() => {
+    const el = rail.current;
+    if (!isHorizontal(el)) return;
+
+    const max = () => el.scrollWidth - el.clientWidth;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.scrollLeft = max();
+      return;
+    }
+
+    el.scrollLeft = 0;
+    const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2); // in-out cubic
+    const start = performance.now();
+    let frame = 0;
+
+    const step = (now) => {
+      const t = Math.min((now - start) / INTRO_MS, 1);
+      el.scrollLeft = max() * ease(t);
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+
+    const stop = () => cancelAnimationFrame(frame);
+    const events = ["wheel", "touchstart", "pointerdown", "keydown"];
+    events.forEach((name) =>
+      window.addEventListener(name, stop, { passive: true }),
+    );
+    return () => {
+      stop();
+      events.forEach((name) => window.removeEventListener(name, stop));
+    };
   }, []);
 
   // Fades each event as it nears either end of the scrolling axis, the way the
