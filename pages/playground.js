@@ -1,5 +1,5 @@
 import Page from "../components/Page";
-import ComputeParticles from "../components/ComputeParticles";
+import AsciiField from "../components/AsciiField";
 
 const Playground = () => (
   <Page
@@ -8,8 +8,8 @@ const Playground = () => (
     image="/meta-tag-playground.png"
     bare
   >
-    <div className="contentWrapper dot-grid">
-      <ComputeParticles />
+    <div className="ascii-page">
+      <AsciiField mask="full" className="ascii-cover" />
     </div>
   </Page>
 );

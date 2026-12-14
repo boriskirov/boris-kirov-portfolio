@@ -1,5 +1,5 @@
 import Page from "../components/Page";
-import ComputeParticles from "../components/ComputeParticles";
+import AsciiField from "../components/AsciiField";
 import { posts, cases, codes } from "../lib/content";
 
 export async function getStaticProps() {
@@ -20,8 +20,8 @@ export default function Writings() {
       image="/meta-tag-writings.png"
       bare
     >
-      <div className="contentWrapper dot-grid">
-        <ComputeParticles />
+      <div className="ascii-page">
+        <AsciiField mask="full" className="ascii-cover" />
       </div>
     </Page>
   );

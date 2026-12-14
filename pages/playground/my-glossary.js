@@ -1,5 +1,3 @@
-import { motion } from "framer-motion";
-
 import Page from "../../components/Page";
 
 const ENTRIES = [
@@ -60,11 +58,6 @@ const ENTRIES = [
   },
 ];
 
-const hoverAnimation = {
-  backgroundColor: "var(--card-color-hover)",
-  transition: { duration: 0.23 },
-};
-
 const Glossary = () => (
   <Page
     title="Glossary"
@@ -79,16 +72,12 @@ const Glossary = () => (
     <div className="contentWrapper">
       <section>
         {ENTRIES.map(({ term, definition }) => (
-          <motion.details
-            key={term}
-            className="dic-card"
-            whileHover={hoverAnimation}
-          >
+          <details key={term} className="dic-card">
             <summary aria-haspopup="true" className="heading-md">
               {term}
             </summary>
             <span>{definition}</span>
-          </motion.details>
+          </details>
         ))}
       </section>
     </div>

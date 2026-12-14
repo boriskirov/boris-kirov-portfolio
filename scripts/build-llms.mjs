@@ -87,6 +87,7 @@ ${renderList(codes, "/codes")}
 - [My glossary](${BASE}/playground/my-glossary): design methods and practices I follow.
 - [My stack](${BASE}/playground/my-stack): tools and software I use daily.
 - [Cheatsheets](${BASE}/playground/cheatsheets): commands and shortcuts.
+- [KosmosUI](${BASE}/playground/kosmosui): the small design system behind this site.
 
 ## Optional
 

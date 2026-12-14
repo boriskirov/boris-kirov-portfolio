@@ -36,8 +36,12 @@ export default function Card({
     .filter(Boolean)
     .join(" ");
 
+  // A <button> card is never a submit button unless the caller says so.
+  const buttonType =
+    Component === "button" && !("type" in rest) ? { type: "button" } : {};
+
   return (
-    <Component className={classes} {...rest}>
+    <Component className={classes} {...buttonType} {...rest}>
       {children}
     </Component>
   );

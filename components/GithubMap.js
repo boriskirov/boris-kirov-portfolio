@@ -67,7 +67,7 @@ export default function GithubMap({ activity }) {
           <span className="github-log-label">contributions.graph</span>
           {activity?.totalContributions ? (
             <span
-              className="metric-badge"
+              className="tag-metric-badge"
               aria-label={`${activity.totalContributions.toLocaleString()} contributions`}
             >
               {activity.totalContributions.toLocaleString()}

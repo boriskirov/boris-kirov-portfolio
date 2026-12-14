@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import Page from "../components/Page";
+import Card from "../components/Card";
 import GithubMap from "../components/GithubMap";
 import RecentRepositories from "../components/RecentRepositories";
 import Boris from "../components/BorisStats";
@@ -44,11 +45,13 @@ const Dashboard = ({ githubActivity, recentRepositories }) => (
           />
           <h6>Starred project or contribution</h6>
         </div>
-        <a
+        <Card
+          as="a"
+          variant="column"
           href={HighlightsData[0].url}
           target="_blank"
           rel="noreferrer"
-          className="metric recent-repo-card"
+          className="recent-repo-card"
         >
           <div className="flex items-center metric-header">
             {" "}
@@ -65,7 +68,7 @@ const Dashboard = ({ githubActivity, recentRepositories }) => (
             width={256}
             height={220}
           />
-        </a>
+        </Card>
       </div>
     </div>
     <div className="metric borderless">

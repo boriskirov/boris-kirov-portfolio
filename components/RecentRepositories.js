@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import Card from "./Card";
+
 const compactCountFormatter = new Intl.NumberFormat("en-US", {
   notation: "compact",
   maximumFractionDigits: 1,
@@ -17,7 +19,9 @@ export default function RecentRepositories({ repositories = [] }) {
   return (
     <div className="recent-repo-grid">
       {repositories.map((repository) => (
-        <a
+        <Card
+          as="a"
+          variant="column"
           key={repository.nameWithOwner}
           href={repository.url}
           target="_blank"
@@ -69,7 +73,7 @@ export default function RecentRepositories({ repositories = [] }) {
               </small>
             ) : null}
           </div>
-        </a>
+        </Card>
       ))}
     </div>
   );

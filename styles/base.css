@@ -70,13 +70,32 @@ a:focus {
 
 p {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--font-size-lg);
+}
+/* One look per token (see KosmosUI / Typography): an element and its class
+ * are the same size, so `h1` = `.heading-2xl`, `h4` = `.heading-md`,
+ * `h3` = `.text-xl`. The classes only add layout in components.css. */
+h1,
+.heading-2xl {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+h3 {
+  font-size: var(--font-size-xl);
+}
+h4,
+.heading-md {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
 }
 h4 {
   margin: var(--space-xsmall) 0;
 }
 h5 {
   margin: var(--space-small) 0;
+  font-size: var(--font-size-md);
 }
 h6 {
   margin: 0;
@@ -123,7 +142,7 @@ blockquote {
 }
 
 pre {
-  background-color: var(--card-color-bg);
+  background-color: var(--color-bg);
   padding: var(--space-xlarge);
 }
 

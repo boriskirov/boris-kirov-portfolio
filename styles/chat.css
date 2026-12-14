@@ -1,5 +1,5 @@
 /* Chat-specific styles. Card surface + hover come from `.card` / `.card-link`
- * in styles.css; this file only defines the chat-mode layout, prompt row,
+ * in components.css; this file only defines the chat-mode layout, prompt row,
  * typewriter cursor, and chat timeline treatment.
  */
 
@@ -27,13 +27,11 @@
   align-items: center;
   gap: var(--space-small);
   min-width: 0;
-  padding: var(--space-large);
-  border-radius: var(--border-radius-medium);
+  margin: 0; /* the container's gap does the spacing */
   text-align: inherit;
 }
 .link-cards .card {
   justify-content: space-between;
-  margin: var(--space-large) 0;
 }
 .chat-prompts .card img {
   filter: invert(100%);

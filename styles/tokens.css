@@ -20,16 +20,18 @@
   --color-bg-contrast: rgb(235, 235, 235);
   --color-text-contrast: rgb(1, 1, 9);
 
-  /* Surface & tag colors */
-  --card-color-bg: rgba(36, 36, 36, 0.15);
+  /* Surface & tag colors (the base surface is --color-bg) */
+  --card-surface: linear-gradient(
+    137deg,
+    rgba(36, 37, 39, 0.28) 4.87%,
+    rgba(20, 22, 26, 0.45) 75.88%
+  );
   --card-color-hover: rgba(142, 142, 142, 0.15);
   --tag-color-bg: rgba(84, 84, 84, 0.15);
   --tag-color-text: var(--color-text);
 
-  /* Text tones */
-  --text-color-muted: rgba(226, 226, 226, 0.72);
+  /* Secondary text: the one dimmed tone, used for labels, rails and rules */
   --text-color-subtle: rgba(226, 226, 226, 0.65);
-  --text-color-faint: rgba(226, 226, 226, 0.56);
 
   /* Borders */
   --border-color-subtle: rgba(255, 255, 255, 0.04);
@@ -66,8 +68,9 @@
   --space-xxxlarge: 48px;
 
   /* Border radius */
-  --border-radius-small: 8px;
-  --border-radius-medium: 12px;
+  /* Panels and buttons are square; only circles (dots, logos) stay round. */
+  --border-radius-small: 0;
+  --border-radius-medium: 0;
   --border-radius-circle: 999px;
 
   /* Sizes */
@@ -85,7 +88,7 @@
   --font-size-md: 14px;
   --font-size-lg: 16px;
   --font-size-xl: 20px;
-  --font-size-2xl: 24px;
+  --font-size-2xl: 32px;
 
   /* Font weights */
   --font-weight-medium: 500;

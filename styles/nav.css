@@ -26,7 +26,7 @@
   top: 0;
   height: 100dvh;
   overflow: auto;
-  background: var(--card-color-bg);
+  background: var(--color-bg);
 }
 
 /* (Optional: spacer no longer needed; keep for legacy, hidden) */
@@ -82,7 +82,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-small);
-  min-height: var(--size-control-md);
+  min-height: var(--size-control-lg);
   padding: var(--space-small);
   border-radius: var(--border-radius-small);
   text-decoration: none;
@@ -95,7 +95,6 @@
   color: var(--color-text);
   background-color: var(--card-color-hover);
   backdrop-filter: blur(20px);
-  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
 }
 .s-link.is-active {
   color: var(--color-text);
@@ -244,7 +243,7 @@ details[open] > .m-link-button {
   top: 0;
   bottom: 0;
   width: 1px;
-  background: var(--text-color-faint);
+  background: var(--text-color-subtle);
 }
 .m-sublist > li:last-child::before {
   bottom: 50%;
@@ -256,7 +255,7 @@ details[open] > .m-link-button {
   top: 50%;
   width: var(--space-medium);
   height: 1px;
-  background: var(--text-color-faint);
+  background: var(--text-color-subtle);
 }
 
 .m-sublink {

@@ -21,12 +21,12 @@ form {
   height: var(--size-control);
   font-size: var(--font-size-sm);
   font-family: var(--font-family);
-  border-radius: var(--border-radius-circle);
+  border-radius: var(--border-radius-small);
   color: var(--color-bg-contrast);
   cursor: text;
   display: block;
-  background-color: var(--card-color-bg);
-  border: 1px solid var(--card-color-bg);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-bg);
   transition: all 0.3s ease-in-out;
 }
 

@@ -8,45 +8,28 @@ const About = () => (
   <Page title="About" image="/me.png">
     <h1 className="heading-2xl">Здрасти,</h1>
     <div className="contentWrapper">
-      <Image
-        src="/me.png"
-        alt="About me photo"
-        width="0"
-        height="0"
-        sizes="100vw"
-        style={{
-          width: "50%",
-          height: "auto",
-          margin: "0 auto",
-          paddingBottom: "2rem",
-        }}
-      />
-      <section>
-        <p>
-          Hey, I'm {boris.firstName} a {boris.profession}. Working remotely,
-          currently living in {boris.location.city}, {boris.location.country}.
-        </p>
-      </section>
-      <section>
-        {boris.longIntro.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
-      </section>
-      <section>
-        <div className="metric">
-          <div className="metric-header flex">
-            <Image
-              src="/steps.svg"
-              className="metric-logo"
-              width={18}
-              height={18}
-              alt="Star"
-            />
-            <h6>Career Timeline</h6>
+      <section className="career">
+        <div className="career-head">
+          <Image
+            src="/me.png"
+            alt="About me photo"
+            width="0"
+            height="0"
+            sizes="(max-width: 700px) 100vw, 240px"
+            className="career-photo"
+          />
+          <div className="career-intro">
+            <p>
+              Hey, I'm {boris.firstName} a {boris.profession}. Working remotely,
+              currently living in {boris.location.city},{" "}
+              {boris.location.country}.
+            </p>
+            {boris.longIntro.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
           </div>
-          <hr />
-          <Timeline />
         </div>
+        <Timeline />
       </section>
     </div>
   </Page>

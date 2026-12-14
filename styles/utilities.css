@@ -119,6 +119,9 @@
 .text-lg {
   font-size: var(--font-size-lg);
 }
+.text-xl {
+  font-size: var(--font-size-xl);
+}
 .text-2xl {
   font-size: var(--font-size-2xl);
 }
@@ -131,14 +134,8 @@
 .font-semibold {
   font-weight: var(--font-weight-semibold);
 }
-.text-muted {
-  color: var(--color-text);
-}
 .text-subtle {
   color: var(--text-color-subtle);
-}
-.text-faint {
-  color: var(--text-color-faint);
 }
 .text-contrast {
   color: var(--color-text-contrast);

@@ -61,7 +61,7 @@ function Commands() {
                   </td>
                   <td width="225" align="right">
                     <p>
-                      <kbd className="tag shortcut">{keys}</kbd>
+                      <kbd className="tag-shortcut">{keys}</kbd>
                     </p>
                   </td>
                 </tr>

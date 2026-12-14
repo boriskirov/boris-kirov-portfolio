@@ -1,173 +1,58 @@
-import boris from "../../public/boris.json";
 import Image from "next/image";
+import boris from "../../public/boris.json";
 
-const Timeline = () => {
-  return (
-    <div>
-      <ul className="timeline">
-        <li className="timeline-item">
-          <Image
-            src="/elastic.png"
-            width={18}
-            height={18}
-            className="timeline-icon"
-            alt="Timeline icon"
-          />
-          <div className="timeline-info">
-            <span>
-              <h6>{boris.experience[0].role}</h6>
-            </span>
-            <div className="flex">
-              <small className="timeline-opacity-half">
-                {boris.experience[0].company}
-              </small>
-              <small>• {boris.experience[0].dates}</small>
-            </div>
-          </div>
-        </li>
-        <li className="timeline-item">
-          <Image
-            src="/elastic.png"
-            width={18}
-            height={18}
-            className="timeline-icon"
-            alt="Timeline icon"
-          />
-          <div className="timeline-info">
-            <span>
-              <h6>{boris.experience[1].role}</h6>
-            </span>
-            <div className="flex">
-              <small className="timeline-opacity-half">
-                {boris.experience[1].company}
-              </small>
-              <small>• {boris.experience[1].dates}</small>
-            </div>
-          </div>
-        </li>
-        <li className="timeline-item">
-          <Image
-            src="/elastic.png"
-            width={18}
-            height={18}
-            className="timeline-icon"
-            alt="Timeline icon"
-          />
-          <div className="timeline-info">
-            <span>
-              <h6>{boris.experience[2].role}</h6>
-            </span>
-            <div className="flex">
-              <small className="timeline-opacity-half">
-                {boris.experience[2].company}
-              </small>
-              <small>• {boris.experience[2].dates}</small>
-            </div>
-          </div>
-        </li>
-        <li className="timeline-item">
-          <Image
-            src="/miro.png"
-            width={18}
-            height={18}
-            className="timeline-icon"
-            alt="Timeline icon"
-          />
-          <div className="timeline-info">
-            <span>
-              <h6>{boris.experience[3].role}</h6>
-            </span>
-            <div className="flex">
-              <small className="timeline-opacity-half">
-                {boris.experience[3].company}
-              </small>
-              <small>• {boris.experience[3].dates}</small>
-            </div>
-          </div>
-        </li>
-        <li className="timeline-item">
-          <Image
-            src="/miro.png"
-            width={18}
-            height={18}
-            className="timeline-icon"
-            alt="Timeline icon"
-          />
-          <div className="timeline-info">
-            <span>
-              <h6>{boris.experience[4].role}</h6>
-            </span>
-            <div className="flex">
-              <small className="timeline-opacity-half">
-                {boris.experience[4].company}
-              </small>
-              <small>• {boris.experience[4].dates}</small>
-            </div>
-          </div>
-        </li>
-        <li className="timeline-item">
-          <Image
-            src="/info.jpg"
-            width={18}
-            height={18}
-            className="timeline-icon"
-            alt="Timeline icon"
-          />
-          <div className="timeline-info">
-            <span>
-              <h6>{boris.experience[5].role}</h6>
-            </span>
-            <div className="flex">
-              <small className="timeline-opacity-half">
-                {boris.experience[5].company}
-              </small>
-              <small>• {boris.experience[5].dates}</small>
-            </div>
-          </div>
-        </li>
-        <li className="timeline-item">
-          <Image
-            src="/softserve.jpg"
-            width={18}
-            height={18}
-            className="timeline-icon"
-            alt="Timeline icon"
-          />
-          <div className="timeline-info">
-            <span>
-              <h6>{boris.experience[6].role}</h6>
-            </span>
-            <div className="flex">
-              <small className="timeline-opacity-half">
-                {boris.experience[6].company}
-              </small>
-              <small>• {boris.experience[6].dates}</small>
-            </div>
-          </div>
-        </li>
-        <li className="timeline-item">
-          <Image
-            src="/despark.jpg"
-            width={18}
-            height={18}
-            className="timeline-icon"
-            alt="Timeline icon"
-          />
-          <div className="timeline-info">
-            <span>
-              <h6>{boris.experience[7].role}</h6>
-            </span>
-            <div className="flex">
-              <small className="timeline-opacity-half">
-                {boris.experience[7].company}
-              </small>
-              <small>• {boris.experience[7].dates}</small>
-            </div>
-          </div>
-        </li>
-      </ul>
-    </div>
-  );
+// Company logos live in /public; one entry per employer.
+const LOGOS = {
+  Elastic: "/elastic.png",
+  Miro: "/miro.png",
+  INFO: "/info.jpg",
+  SoftServe: "/softserve.jpg",
+  Despark: "/despark.jpg",
 };
+
+// "Senior Product Designer - Streams & Significant Events"
+//   → title "Senior Product Designer", focus "Streams & Significant Events".
+const splitRole = (role) => {
+  const [title, ...focus] = role.split(" - ");
+  return { title, focus: focus.join(" - ") };
+};
+
+/**
+ * Career as a track: one rail, a dot per job. Each row reads
+ * number, "Company • dates", then the role with its logo and focus area.
+ */
+const Timeline = () => (
+  <div className="career-track" aria-label="Career timeline">
+    <p className="career-kicker">Career timeline</p>
+    <ol className="career-rows">
+      {boris.experience.map(({ id, company, role, dates }, i) => {
+        const { title, focus } = splitRole(role);
+        return (
+          <li className="career-row" key={id}>
+            <span className="career-no">{String(i + 1).padStart(2, "0")}</span>
+            <div className="career-copy">
+              <p className="career-label">
+                {company} • {dates}
+              </p>
+              <h3>
+                {LOGOS[company] && (
+                  <Image
+                    src={LOGOS[company]}
+                    width={24}
+                    height={24}
+                    className="career-logo"
+                    alt=""
+                  />
+                )}
+                {title}
+              </h3>
+              {focus && <p className="career-focus">{focus}</p>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+);
 
 export default Timeline;
