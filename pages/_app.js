@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useRouter } from "next/router";
 import Script from "next/script";
 
 // Order matters: tokens → base → utilities → components, then feature stylesheets.
@@ -14,6 +16,7 @@ import SideNavCollapsible from "../components/SideNavCollapsible";
 import DotGlow from "../components/DotGlow";
 import SearchOverlay from "../components/SearchOverlay";
 import { useFontToggle } from "../components/FontSwitch";
+import { timelineRedirect } from "../lib/timeline-host";
 
 const gaMeasurementId =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || process.env.GA_MEASUREMENT_ID;
@@ -22,6 +25,18 @@ const MyApp = ({ Component, pageProps }) => {
   // Registers the ⌥+S font-toggle shortcut app-wide. No visible affordance;
   // the shortcut is discoverable via the Commands modal (⌥+/).
   useFontToggle();
+
+  // Keep the timeline subdomain and the main site apart on client-side
+  // navigation too (see lib/timeline-host.js).
+  const router = useRouter();
+  useEffect(() => {
+    const onStart = (url) => {
+      const target = timelineRedirect(window.location.hostname, url);
+      if (target) window.location.assign(target);
+    };
+    router.events.on("routeChangeStart", onStart);
+    return () => router.events.off("routeChangeStart", onStart);
+  }, [router.events]);
 
   return (
     <>
