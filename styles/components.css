@@ -1130,13 +1130,31 @@ details.dic-card summary:focus-visible {
   text-decoration-color: currentColor;
 }
 
+/* The timeline has no side nav: a floating home button replaces it, and the
+ * page fills the whole shell. */
+.s-shell:has(.lifeline-page) {
+  grid-template-columns: 1fr;
+}
+.s-main:has(.lifeline-page) {
+  grid-column: 1;
+}
+.lifeline-home {
+  position: fixed;
+  top: var(--space-large);
+  left: var(--space-large);
+  z-index: 10;
+  margin: 0;
+  background: var(--color-bg);
+}
+
 /* Mobile: the page gets the roomier xxlarge padding (timeline only). */
 @media (max-width: 1024px) {
   .s-main:has(.lifeline-page) {
     padding: var(--space-xxlarge);
   }
+  /* Leave room for the floating home button above the first event. */
   .lifeline-page {
-    padding-top: 0;
+    padding-top: calc(var(--size-control) + var(--space-medium));
   }
 }
 

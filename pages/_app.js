@@ -26,9 +26,12 @@ const MyApp = ({ Component, pageProps }) => {
   // the shortcut is discoverable via the Commands modal (⌥+/).
   useFontToggle();
 
+  const router = useRouter();
+  // The timeline is a standalone page: no navigation, just its own home button.
+  const standalone = router.pathname === "/timeline";
+
   // Keep the timeline subdomain and the main site apart on client-side
   // navigation too (see lib/timeline-host.js).
-  const router = useRouter();
   useEffect(() => {
     const onStart = (url) => {
       const target = timelineRedirect(window.location.hostname, url);
@@ -59,8 +62,8 @@ const MyApp = ({ Component, pageProps }) => {
             </Script>
           </>
         )}
-        <SideNavCollapsible />
-        <MobileNav />
+        {!standalone && <SideNavCollapsible />}
+        {!standalone && <MobileNav />}
         <main className="layout s-main">
           <Component {...pageProps} />
         </main>
