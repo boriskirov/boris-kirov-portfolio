@@ -4,6 +4,18 @@ module.exports = {
     locales: ["en"],
     defaultLocale: "en",
   },
+  // timeline.boriskirov.me serves the /timeline page at its root.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "host", value: "timeline.boriskirov.me" }],
+          destination: "/timeline",
+        },
+      ],
+    };
+  },
   images: {
     remotePatterns: [
       {
