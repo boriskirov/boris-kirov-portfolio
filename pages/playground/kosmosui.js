@@ -5,6 +5,7 @@ import Page from "../../components/Page";
 import Card from "../../components/Card";
 import Timeline from "../../components/Timeline/Timeline";
 import Highlights from "../../components/Highlights/Highlights";
+import GithubMap from "../../components/GithubMap";
 import {
   Section,
   Specimen,
@@ -13,6 +14,53 @@ import {
 import TypeTable from "../../components/KosmosUI/TypeTable";
 import { COLORS, SPACING } from "../../components/KosmosUI/tokens";
 import { getIcons } from "../../lib/icons";
+
+// Made-up GitHub activity so the heatmap can be seen without a token or the
+// network. Deterministic (fixed start date, no randomness) so server and
+// client render the same markup.
+const SAMPLE_COLORS = ["#0e4429", "#006d32", "#26a641", "#39d353"];
+const DAY_MS = 86400000;
+const SAMPLE_START = Date.UTC(2025, 11, 14); // a Sunday: weeks start on Sunday
+
+const sampleActivity = {
+  username: "boriskirov",
+  totalContributions: 1234,
+  calendar: {
+    weeks: Array.from({ length: 53 }, (_, week) => ({
+      contributionDays: Array.from({ length: 7 }, (_, day) => {
+        const n = ((week * 7 + day) * 37) % 11;
+        const count = n > 5 ? n - 5 : 0;
+        return {
+          date: new Date(SAMPLE_START + (week * 7 + day) * DAY_MS)
+            .toISOString()
+            .slice(0, 10),
+          contributionCount: count,
+          color: SAMPLE_COLORS[Math.min(3, Math.max(0, count - 1))],
+        };
+      }),
+    })),
+  },
+  items: [
+    {
+      id: "sample-1",
+      type: "pr",
+      typeLabel: "PR",
+      label: "Opened PR #10423",
+      repo: "elastic/eui",
+      url: "https://github.com/elastic/eui/pull/10423",
+      occurredAt: "2026-12-09T10:00:00Z",
+    },
+    {
+      id: "sample-2",
+      type: "review",
+      typeLabel: "Review",
+      label: "Reviewed PR #299083",
+      repo: "elastic/kibana",
+      url: "https://github.com/elastic/kibana/pull/299083",
+      occurredAt: "2026-10-20T10:00:00Z",
+    },
+  ],
+};
 
 export async function getStaticProps() {
   return { props: { icons: getIcons() } };
@@ -298,6 +346,15 @@ border: 1px solid var(--overlay-border-color);`}
         <div className="career">
           <Timeline />
         </div>
+      </Specimen>
+
+      <Specimen
+        name="GitHub activity"
+        classes=".github-graph .github-graph-day"
+        note="Sample data, so it renders without a GitHub token. Cell size and gap come from --github-cell and --github-cell-gap on .github-graph."
+        code={`<GithubMap activity={githubActivity} />`}
+      >
+        <GithubMap activity={sampleActivity} />
       </Specimen>
 
       <Specimen

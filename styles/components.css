@@ -426,6 +426,11 @@ details.dic-card summary:focus-visible {
   gap: var(--space-large);
 }
 .github-graph {
+  /* Tight spacing like a shadcn / GitHub heatmap. The grid fills its
+   * container; cells are square and never smaller than --github-cell (below
+   * that the graph scrolls sideways instead of shrinking further). */
+  --github-cell: 11px;
+  --github-cell-gap: 3px;
   display: flex;
   flex-direction: column;
   gap: var(--space-medium);
@@ -440,7 +445,7 @@ details.dic-card summary:focus-visible {
 }
 .github-graph-months {
   display: grid;
-  gap: var(--space-xsmall);
+  gap: var(--github-cell-gap);
   align-items: end;
   width: 100%;
 }
@@ -449,26 +454,25 @@ details.dic-card summary:focus-visible {
   min-height: 1em;
   font-family: var(--font-family-code);
   font-size: 10px;
+  white-space: nowrap; /* a label is wider than its one column: let it spill */
   color: var(--tag-color-text);
   opacity: 0.65;
 }
 .github-graph-grid {
   display: grid;
-  gap: var(--space-xsmall);
+  gap: var(--github-cell-gap);
   width: 100%;
 }
 .github-graph-week {
   display: grid;
-  gap: var(--space-xsmall);
+  gap: var(--github-cell-gap);
 }
 .github-graph-day {
   display: block;
   width: 100%;
-  height: auto;
   aspect-ratio: 1 / 1;
   border-radius: 2px;
   background-color: var(--tag-color-bg);
-  border: 1px solid var(--border-color-subtle);
 }
 .github-graph-fallback {
   margin: 0;

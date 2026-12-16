@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 
 const monthFormatter = new Intl.DateTimeFormat("en-GB", { month: "short" });
@@ -55,14 +56,23 @@ export default function GithubMap({ activity }) {
   const weeks = activity?.calendar?.weeks ?? [];
   const items = activity?.items ?? [];
   const monthLabels = getMonthLabels(weeks);
+
+  // The graph is wider than a phone: start at the most recent weeks, as GitHub does.
+  const graphRef = useRef(null);
+  useEffect(() => {
+    const el = graphRef.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, [weeks.length]);
   const graphColumnsStyle =
     weeks.length > 0
-      ? { gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }
+      ? {
+          gridTemplateColumns: `repeat(${weeks.length}, minmax(var(--github-cell), 1fr))`,
+        }
       : undefined;
 
   return (
     <div className="github-activity">
-      <div className="github-graph">
+      <div className="github-graph" ref={graphRef}>
         <div className="github-graph-header">
           <span className="github-log-label">contributions.graph</span>
           {activity?.totalContributions ? (
