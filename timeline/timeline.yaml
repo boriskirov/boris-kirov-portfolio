@@ -9,6 +9,12 @@
 #           "Added [EuiLoadingDots](https://…) to EUI".
 #           Private or internal work: write the title, skip the link.
 #
+#           Hovering a link shows a thumbnail when it has one. By default that
+#           is the linked page's own preview image (og:image), looked up at
+#           build time. To use your own instead, add it in quotes after the
+#           URL: a file in /public or an https URL:
+#           "Added [EuiLoadingDots](https://… "/timeline/dots.png")".
+#
 # The #number on each entry is its position in time (oldest = 01); it is
 # generated, so just add new entries anywhere in the file.
 
@@ -39,7 +45,7 @@
 
 - date: "2022-03-01"
   title: >-
-    Joined Elastic as Senior Product Designer.
+    Joined [Elastic](https://www.elastic.co) as Senior Product Designer.
 
 - date: "2025-10-28"
   title: >-
@@ -49,3 +55,12 @@
 - date: "2023-02-16"
   title: >-
     [Mirotone](https://www.mirotone.xyz) hit 1,000,000 downloads on npm.
+
+- date: "2026-08-01"
+  title: >-
+    Moved to the Elasticsearch team, leading Global and Application Experience
+    design efforts.
+
+- date: "2020-05"
+  title: >-
+    Joined [Miro](https://www.miro.com) as the first Platform designer during their hypergrowth period.

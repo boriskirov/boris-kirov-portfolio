@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Page from "../components/Page";
 import Lifeline from "../components/Lifeline/Lifeline";
-import { getTimeline } from "../lib/timeline";
+import { getTimeline, withThumbnails } from "../lib/timeline";
 import { homeUrl } from "../lib/timeline-host";
 
 export async function getStaticProps() {
-  return { props: { entries: getTimeline() } };
+  return { props: { entries: await withThumbnails(getTimeline()) } };
 }
 
 export default function Timeline({ entries }) {

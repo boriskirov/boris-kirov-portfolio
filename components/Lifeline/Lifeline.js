@@ -1,25 +1,29 @@
 import { useEffect, useRef } from "react";
+import { parseTitle } from "../../lib/timeline-links";
 
 // Renders `[text](url)` inside a title as a link. Plain text everywhere else,
-// so nothing is ever injected as HTML. Only http(s) and site-relative URLs link.
-function Title({ text }) {
-  // split() with capture groups → [text, linkText, href, text, linkText, href, …]
-  const parts = text.split(/\[([^\]]+)\]\(([^)\s]+)\)/);
-  const nodes = [];
-  for (let i = 0; i < parts.length; i += 3) {
-    nodes.push(parts[i]);
-    const [label, href] = [parts[i + 1], parts[i + 2]];
-    if (label && /^(https?:\/\/|\/)/.test(href)) {
-      nodes.push(
-        <a key={i} href={href} target="_blank" rel="noreferrer">
-          {label}
-        </a>,
-      );
-    } else if (label) {
-      nodes.push(label);
-    }
-  }
-  return <>{nodes}</>;
+// so nothing is ever injected as HTML (see lib/timeline-links.js). A link with
+// a thumbnail carries it in `data-thumb`; the hover tooltip reads it from there.
+function Title({ text, thumbs }) {
+  return (
+    <>
+      {parseTitle(text).map((node, i) =>
+        typeof node === "string" ? (
+          node
+        ) : (
+          <a
+            key={i}
+            href={node.href}
+            target="_blank"
+            rel="noreferrer"
+            data-thumb={thumbs?.[node.href]}
+          >
+            {node.label}
+          </a>
+        ),
+      )}
+    </>
+  );
 }
 
 const INTRO_MS = 2200; // length of the opening sweep
@@ -32,6 +36,7 @@ const INTRO_MS = 2200; // length of the opening sweep
  */
 export default function Lifeline({ entries }) {
   const rail = useRef(null);
+  const tipRef = useRef(null);
 
   // Which layout is active is decided by CSS (the `--layout` custom property),
   // so the breakpoint lives in one place.
@@ -146,23 +151,100 @@ export default function Lifeline({ entries }) {
     };
   }, []);
 
+  // Hover thumbnails: one shared tooltip, fixed to the viewport so the rail's
+  // scroll box never clips it, that follows the pointer over any link that has
+  // a `data-thumb`. Keyboard focus shows it beside the link. Not on touch.
+  useEffect(() => {
+    const el = rail.current;
+    const tip = tipRef.current;
+    if (window.matchMedia("(pointer: coarse)").matches) return undefined;
+    const img = tip.querySelector("img");
+    let current = null;
+
+    const place = (x, y) => {
+      const gap = 16;
+      const w = tip.offsetWidth;
+      const h = tip.offsetHeight;
+      const left = x + gap + w > window.innerWidth ? x - gap - w : x + gap;
+      const top = y + gap + h > window.innerHeight ? y - gap - h : y + gap;
+      tip.style.transform = `translate(${Math.max(8, left)}px, ${Math.max(
+        8,
+        top,
+      )}px)`;
+    };
+    const hide = () => {
+      current = null;
+      tip.classList.remove("is-shown");
+    };
+    const show = (link, x, y) => {
+      if (link !== current) {
+        current = link;
+        tip.classList.remove("is-ready");
+        img.src = link.dataset.thumb;
+        if (img.complete && img.naturalWidth) tip.classList.add("is-ready");
+      }
+      place(x, y);
+      tip.classList.add("is-shown");
+    };
+    const linkAt = (event) => event.target.closest?.("a[data-thumb]");
+
+    const onMove = (event) => {
+      const link = linkAt(event);
+      if (link) show(link, event.clientX, event.clientY);
+      else hide();
+    };
+    const onFocus = (event) => {
+      const link = linkAt(event);
+      if (!link) return;
+      const box = link.getBoundingClientRect();
+      show(link, box.left, box.bottom - 16 + 4);
+    };
+    const onLoad = () => tip.classList.add("is-ready");
+    const onError = () => hide();
+
+    el.addEventListener("pointermove", onMove, { passive: true });
+    el.addEventListener("pointerleave", hide);
+    el.addEventListener("focusin", onFocus);
+    el.addEventListener("focusout", hide);
+    el.addEventListener("scroll", hide, { passive: true });
+    window.addEventListener("scroll", hide, { passive: true });
+    img.addEventListener("load", onLoad);
+    img.addEventListener("error", onError);
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", hide);
+      el.removeEventListener("focusin", onFocus);
+      el.removeEventListener("focusout", hide);
+      el.removeEventListener("scroll", hide);
+      window.removeEventListener("scroll", hide);
+      img.removeEventListener("load", onLoad);
+      img.removeEventListener("error", onError);
+    };
+  }, []);
+
   return (
-    <div className="lifeline" ref={rail}>
-      <ol className="lifeline-track" aria-label="Contributions timeline">
-        {entries.map(({ number, date, label, title }) => (
-          <li className="lifeline-event" key={date + number}>
-            <div className="lifeline-marker">
-              <span className="lifeline-number">{number}</span>
-              <time className="lifeline-date" dateTime={date}>
-                {label}
-              </time>
-            </div>
-            <p className="lifeline-title">
-              <Title text={title} />
-            </p>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <>
+      <div className="lifeline" ref={rail}>
+        <ol className="lifeline-track" aria-label="Contributions timeline">
+          {entries.map(({ number, date, label, title, thumbs }) => (
+            <li className="lifeline-event" key={date + number}>
+              <div className="lifeline-marker">
+                <span className="lifeline-number">{number}</span>
+                <time className="lifeline-date" dateTime={date}>
+                  {label}
+                </time>
+              </div>
+              <p className="lifeline-title">
+                <Title text={title} thumbs={thumbs} />
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="lifeline-thumb" ref={tipRef} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img alt="" />
+      </div>
+    </>
   );
 }
