@@ -17,6 +17,7 @@ import DotGlow from "../components/DotGlow";
 import SearchOverlay from "../components/SearchOverlay";
 import { useFontToggle } from "../components/FontSwitch";
 import { timelineRedirect } from "../lib/timeline-host";
+import { inter, inconsolata } from "../lib/fonts";
 
 const gaMeasurementId =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || process.env.GA_MEASUREMENT_ID;
@@ -43,6 +44,13 @@ const MyApp = ({ Component, pageProps }) => {
 
   return (
     <>
+      {/* Hand the self-hosted font names to the --font-* tokens (tokens.css). */}
+      <style jsx global>{`
+        :root {
+          --font-sans: ${inter.style.fontFamily};
+          --font-mono: ${inconsolata.style.fontFamily};
+        }
+      `}</style>
       <DotGlow />
       <SearchOverlay />
       <div className="s-shell">

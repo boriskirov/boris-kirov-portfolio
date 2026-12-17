@@ -44,7 +44,6 @@ export default function Photography() {
       </div>
       <div className="flex">
         <video controls width="340" src="zoomshroom2333.mov"></video>
-        <video controls width="340" src="canuatutrecht.mov"></video>
       </div>
       <div className="flex">
         <video controls width="340" src="florence.mov"></video>

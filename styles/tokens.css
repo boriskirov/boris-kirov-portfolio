@@ -5,13 +5,11 @@
  * utilities, and components stylesheets — never referenced directly by JSX.
  * ========================================================================= */
 
-@import url("https://rsms.me/inter/inter.css");
-@import url("https://fonts.googleapis.com/css2?family=Inconsolata:wght@200;300;400;500;600;700;800;900&display=swap");
-
 :root {
   /* Fonts */
-  --font-family: "Inter", sans-serif;
-  --font-family-monospace: "Inconsolata", monospace;
+  /* --font-sans / --font-mono are set in pages/_app.js from next/font. */
+  --font-family: var(--font-sans, "Inter"), sans-serif;
+  --font-family-monospace: var(--font-mono, "Inconsolata"), monospace;
   --font-family-code: var(--font-family-monospace);
 
   /* Base colors */

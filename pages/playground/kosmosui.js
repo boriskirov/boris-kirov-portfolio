@@ -22,24 +22,27 @@ const SAMPLE_COLORS = ["#0e4429", "#006d32", "#26a641", "#39d353"];
 const DAY_MS = 86400000;
 const SAMPLE_START = Date.UTC(2025, 11, 14); // a Sunday: weeks start on Sunday
 
+// Like GitHub's real calendar, the first and last weeks are partial: the year
+// starts on a Wednesday and ends on a Monday, so those weeks have fewer days.
+const SAMPLE_FIRST_DAY = 3;
+const SAMPLE_LAST_DAY = 53 * 7 - 5;
+const sampleWeeks = [];
+for (let i = SAMPLE_FIRST_DAY; i < SAMPLE_LAST_DAY; i++) {
+  const n = (i * 37) % 11;
+  const count = n > 5 ? n - 5 : 0;
+  const week = Math.floor(i / 7);
+  sampleWeeks[week] ??= { contributionDays: [] };
+  sampleWeeks[week].contributionDays.push({
+    date: new Date(SAMPLE_START + i * DAY_MS).toISOString().slice(0, 10),
+    contributionCount: count,
+    color: SAMPLE_COLORS[Math.min(3, Math.max(0, count - 1))],
+  });
+}
+
 const sampleActivity = {
   username: "boriskirov",
   totalContributions: 1234,
-  calendar: {
-    weeks: Array.from({ length: 53 }, (_, week) => ({
-      contributionDays: Array.from({ length: 7 }, (_, day) => {
-        const n = ((week * 7 + day) * 37) % 11;
-        const count = n > 5 ? n - 5 : 0;
-        return {
-          date: new Date(SAMPLE_START + (week * 7 + day) * DAY_MS)
-            .toISOString()
-            .slice(0, 10),
-          contributionCount: count,
-          color: SAMPLE_COLORS[Math.min(3, Math.max(0, count - 1))],
-        };
-      }),
-    })),
-  },
+  calendar: { weeks: sampleWeeks },
   items: [
     {
       id: "sample-1",

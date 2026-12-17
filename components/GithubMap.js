@@ -99,26 +99,49 @@ export default function GithubMap({ activity }) {
               ))}
             </div>
             <div className="github-graph-grid" style={graphColumnsStyle}>
-              {weeks.map((week, weekIndex) => (
-                <div key={`week-${weekIndex}`} className="github-graph-week">
-                  {(week.contributionDays ?? []).map((day) => (
-                    <span
-                      key={day.date}
-                      className="github-graph-day"
-                      style={{
-                        backgroundColor:
-                          day.contributionCount > 0
-                            ? day.color
-                            : "var(--tag-color-bg)",
-                      }}
-                      title={formatContributionTitle(
-                        day.contributionCount,
-                        day.date,
-                      )}
-                    />
-                  ))}
-                </div>
-              ))}
+              {weeks.map((week, weekIndex) => {
+                const days = week.contributionDays ?? [];
+                // The first and last weeks are partial. Pad them with blanks so
+                // every day sits in its weekday row (Sunday on top).
+                const before = days.length
+                  ? new Date(days[0].date).getUTCDay()
+                  : 0;
+                const after = Math.max(0, 7 - before - days.length);
+                return (
+                  <div key={`week-${weekIndex}`} className="github-graph-week">
+                    {Array.from({ length: before }, (_, i) => (
+                      <span
+                        key={`before-${i}`}
+                        className="github-graph-day is-blank"
+                        aria-hidden="true"
+                      />
+                    ))}
+                    {days.map((day) => (
+                      <span
+                        key={day.date}
+                        className="github-graph-day"
+                        style={{
+                          backgroundColor:
+                            day.contributionCount > 0
+                              ? day.color
+                              : "var(--tag-color-bg)",
+                        }}
+                        title={formatContributionTitle(
+                          day.contributionCount,
+                          day.date,
+                        )}
+                      />
+                    ))}
+                    {Array.from({ length: after }, (_, i) => (
+                      <span
+                        key={`after-${i}`}
+                        className="github-graph-day is-blank"
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                );
+              })}
             </div>
           </>
         ) : (

@@ -465,6 +465,7 @@ details.dic-card summary:focus-visible {
 }
 .github-graph-week {
   display: grid;
+  align-content: start; /* never stretch a short week's rows to fill the column */
   gap: var(--github-cell-gap);
 }
 .github-graph-day {
@@ -473,6 +474,10 @@ details.dic-card summary:focus-visible {
   aspect-ratio: 1 / 1;
   border-radius: 2px;
   background-color: var(--tag-color-bg);
+}
+/* Padding for the partial first and last weeks: keeps rows aligned, shows nothing. */
+.github-graph-day.is-blank {
+  visibility: hidden;
 }
 .github-graph-fallback {
   margin: 0;

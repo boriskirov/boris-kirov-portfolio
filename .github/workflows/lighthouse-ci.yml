@@ -4,9 +4,13 @@ jobs:
   lighthouse:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - name: Run Lighthouse on urls and validate with lighthouserc
-        uses: treosh/lighthouse-ci-action@v8
+        uses: treosh/lighthouse-ci-action@v13
         with:
-          urls: "https://boriskirov.me/"
+          # The canonical address: the bare domain redirects here, and that
+          # redirect would be counted against the page.
+          urls: "https://www.boriskirov.me/"
           configPath: "./lighthouserc.json"
+          # Median of three runs, so one slow runner doesn't fail the build.
+          runs: 3
